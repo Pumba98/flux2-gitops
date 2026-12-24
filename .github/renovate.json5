@@ -9,7 +9,9 @@
     'github>Pumba98/flux2-gitops//.github/renovate/commitMessage.json5',
     'github>Pumba98/flux2-gitops//.github/renovate/labels.json5',
   ],
-  dependencyDashboardTitle: 'Renovate Dashboard',
+  dependencyDashboard: {
+    title: 'Renovate Dashboard',
+  },
   hostRules: [
     {
       matchHost: 'ghcr.io',
@@ -104,7 +106,7 @@
       groupName: 'flux-operator',
       matchPackageNames: [
         '/flux-operator/',
-        '/flux-instance/'
+        '/flux-instance/',
       ],
     },
     {
@@ -221,6 +223,6 @@
       ],
       matchCurrentVersion: '/^v?0\\./',
       automerge: false,
-    }
+    },
   ],
 }
