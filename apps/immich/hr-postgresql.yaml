@@ -25,22 +25,30 @@ spec:
     controllers:
       primary:
         type: statefulset
-        # initContainers:
-        #   # Init Container for Major PostgreSQL Upgrades, not needed permanently
-        #   pgautoupgrade:
-        #     image:
-        #       repository: ghcr.io/pumba98/pgautoupgrade-vchord
-        #       tag: 18-debian-v0.5.3
-        #     env:
-        #       PGAUTO_ONESHOT: "yes"
-        #       POSTGRES_USER: immich
-        #       POSTGRES_DB: immich
-        #       POSTGRES_PASSWORD: {valueFrom: {secretKeyRef: {name: immich-secrets, key: DB_PASSWORD}}}
+        initContainers:
+          # Init Container for Major PostgreSQL Upgrades, not needed permanently
+          major-upgrade:
+            image:
+              repository: ghcr.io/immich-app/postgres
+              tag: 19-vectorchord1.5.0-upgrade@sha256:2f889bba4bae8f4dea738d6211339cd062a9ff59793d8eeafc820e2874c4d5ed
+            command:
+              - /bin/bash
+              - -c
+              - for d in /var/lib/postgresql/[0-9][0-9]/docker; do [[ -s $d/PG_VERSION ]] && chmod 00700 "$d"; done; exec /usr/local/bin/major-upgrade.sh
+            env:
+              POSTGRES_USER: immich
+              POSTGRES_DB: immich
+              POSTGRES_PASSWORD: {valueFrom: {secretKeyRef: {name: immich-secrets, key: DB_PASSWORD}}}
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop:
+                  - ALL
         containers:
           postgresql:
             image:
               repository: ghcr.io/immich-app/postgres
-              tag: 18-vectorchord0.5.3@sha256:828081a755d3911a2d94f0a2be9f98570c07d52cf080fd310a9d6e4b83b73aa5
+              tag: 19-vectorchord1.5.0@sha256:a1c18549fff597b92a7b7dbe25aac3f0a284195b2ca49d89a5fb15a1a226e0c3
             env:
               POSTGRES_DB: immich
               POSTGRES_USER: immich

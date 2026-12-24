@@ -13,7 +13,7 @@ spec:
   #   name: immich-postgresql-data
   resources:
     requests:
-      storage: 1Gi
+      storage: 2Gi
 ---
 apiVersion: kopiur.home-operations.com/v1alpha1
 kind: SnapshotPolicy
