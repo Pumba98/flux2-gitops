@@ -28,7 +28,7 @@ spec:
           main:
             image:
               repository: ubuntu/bind9
-              tag: 9.20-26.04_stable@sha256:d2bad01fb5ff7e85be6480074e11d0078d728dca77d150f39857fbc66a052cc8
+              tag: 9.20-26.04_stable@sha256:14c230ad3b00e1b1ab568df991784d4a94e02a10efc94e7e0aa6d99e9724caed
             securityContext:
               runAsNonRoot: true
               allowPrivilegeEscalation: false
