@@ -8,6 +8,11 @@ on: # yamllint disable-line rule:truthy
     paths:
     - "apps/**/hr-*.yaml"
 
+permissions:
+  contents: read
+  packages: read
+  pull-requests: write
+
 env:
   conf_live_branch: main
 
@@ -51,6 +56,11 @@ jobs:
         setup-tools: |
           helmv3
           yq
+    - name: Login to GHCR
+      env:
+        TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        ACTOR: ${{ github.actor }}
+      run: echo "$TOKEN" | helm registry login ghcr.io --username "$ACTOR" --password-stdin
     - name: Create diff
       id: diff
       run: |
