@@ -26,13 +26,14 @@ spec:
         containers:
           app:
             image:
-              repository: tomsquest/docker-radicale
-              tag: 3.9.4.0@sha256:561e42aa1fd9b5c1b96f8f8066aacb717a24ae4743142e5d24627f2506d8c5c5
+              repository: ghcr.io/kozea/radicale
+              tag: 3.9.4@sha256:4a257f79ff001850d3b1e94943fc303ef22f24807e2f583289c803ca24c29cff
             securityContext:
               runAsNonRoot: true
               runAsUser: 2999
               runAsGroup: 2999
               allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
               capabilities:
                 drop:
                   - ALL
@@ -73,14 +74,14 @@ spec:
         type: configMap
         name: radicale-config
         globalMounts:
-          - path: /config/config
+          - path: /etc/radicale/config
             subPath: config.cfg
             readOnly: true
       auth:
         type: secret
         name: radicale-secrets
         globalMounts:
-          - path: /config/users
+          - path: /etc/radicale/users
             subPath: users
             readOnly: true
       data:
