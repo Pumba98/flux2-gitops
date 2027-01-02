@@ -233,10 +233,21 @@ spec:
               consent_mode: implicit
               redirect_uris:
                 - 'https://headlamp.${SECRET_DOMAIN}/oidc-callback'
+              scopes: [openid, profile, email, groups]
+              claims_policy: 'default'
+            - client_name: 'kubectl'
+              client_id: '5nXNoJsDySLcfBfBg7evOlyikA5PDQODYXaamAAaLMAZzxOU7Bn0gLi3KNsX_N60cTi1OAu7'
+              public: true
+              authorization_policy: 'two_factor'
+              consent_mode: implicit
+              require_pkce: true
+              pkce_challenge_method: 'S256'
+              redirect_uris:
                 - 'http://localhost:8000'
                 - 'http://localhost:18000'
               scopes: [openid, profile, email, groups]
               claims_policy: 'default'
+              token_endpoint_auth_method: 'none'
             - client_name: 'MyFinNest'
               client_id: 'zjIwLBQHXEJRJskQny5dwTPkgTJe7DO16~8CSg_.4wwn3.rh8o2mWWeu.U0wGfczdjAG6~uM'
               client_secret:
